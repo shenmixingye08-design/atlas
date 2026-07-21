@@ -8,6 +8,7 @@ import { Input, Textarea } from "@/components/ui/input";
 import { ErrorState } from "@/components/ui/error-state";
 import { LoadingState } from "@/components/ui/loading-state";
 import { cn } from "@/lib/design-system/cn";
+import { ROUTE_NEW_REQUEST } from "@/lib/layout/app-routes";
 import {
   assignmentFromLearnedMemory,
   deleteWorkMemoryClient,

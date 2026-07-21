@@ -7,6 +7,12 @@ import { NotificationBell } from "@/components/notifications/notification-bell";
 import { OwnerNavLink } from "@/components/owner/owner-nav-link";
 import { ui } from "@/lib/i18n";
 import { cn } from "@/lib/design-system/cn";
+import {
+  ROUTE_AI_ORCHESTRA,
+  ROUTE_AUTOMATIONS,
+  ROUTE_HOME,
+  ROUTE_NEW_REQUEST,
+} from "@/lib/layout/app-routes";
 import type { AtlasNavPage } from "@/lib/layout/nav-types";
 
 import { AtlasHeaderAuth } from "./atlas-header-auth";
@@ -19,14 +25,15 @@ type AtlasHeaderProps = {
 };
 
 const PRIMARY_NAV: { id: AtlasNavPage; href: string; label: string }[] = [
-  { id: "projects", href: "/projects", label: ui.nav.home },
+  { id: "projects", href: ROUTE_HOME, label: ui.nav.home },
   { id: "history", href: "/history", label: ui.nav.history },
-  { id: "automations", href: "/automations", label: ui.nav.automation },
+  { id: "automations", href: ROUTE_AUTOMATIONS, label: ui.nav.automation },
   { id: "settings", href: "/settings", label: ui.nav.settings },
 ];
 
 const MORE_NAV: { id: AtlasNavPage; href: string; label: string }[] = [
-  { id: "commander", href: "/commander", label: ui.nav.newRequest },
+  { id: "workspace", href: ROUTE_NEW_REQUEST, label: ui.nav.newRequest },
+  { id: "commander", href: ROUTE_AI_ORCHESTRA, label: ui.nav.commander },
   { id: "work-memory", href: "/learned-jobs", label: ui.nav.workMemory },
   { id: "learning", href: "/settings/learning", label: ui.nav.analysis },
   { id: "billing", href: "/settings/billing", label: ui.nav.billingCredits },

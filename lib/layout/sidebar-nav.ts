@@ -1,3 +1,4 @@
+import { ROUTE_AI_ORCHESTRA, ROUTE_AUTOMATIONS, ROUTE_NEW_REQUEST } from "./app-routes";
 import type { AtlasNavPage } from "./nav-types";
 import {
   SIDEBAR_CHANNEL_NAV,
@@ -14,12 +15,17 @@ const ALL_SIDEBAR_ITEMS = [
 /** Resolve sidebar active id from pathname when `active` prop is not passed. */
 export function resolveSidebarActiveId(pathname: string): AtlasNavPage | null {
   if (pathname.startsWith("/workspace/x")) return "x-autopost";
-  if (pathname.startsWith("/automations")) return "automations";
+  // Request-creation and related workspace tools (not AI Orchestra).
+  if (pathname === ROUTE_NEW_REQUEST || pathname.startsWith(`${ROUTE_NEW_REQUEST}/`)) {
+    return "workspace";
+  }
+  if (pathname.startsWith(ROUTE_AUTOMATIONS)) return "automations";
   if (pathname.startsWith("/settings/learning")) return "learning";
   if (pathname.startsWith("/settings/billing")) return "billing";
   if (pathname.startsWith("/settings")) return "settings";
   if (pathname.startsWith("/history")) return "history";
-  if (pathname.startsWith("/commander")) return "commander";
+  // AI Orchestra — labeled entry under 「その他」, or from Automations.
+  if (pathname.startsWith(ROUTE_AI_ORCHESTRA)) return "commander";
   if (pathname.startsWith("/learned-jobs") || pathname.startsWith("/teach-work")) {
     return "work-memory";
   }

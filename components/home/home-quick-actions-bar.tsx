@@ -5,12 +5,18 @@ import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/design-system/cn";
 import { ui } from "@/lib/i18n";
+import {
+  ROUTE_AI_ORCHESTRA,
+  ROUTE_AUTOMATIONS,
+  ROUTE_NEW_REQUEST,
+} from "@/lib/layout/app-routes";
 
 const ACTIONS = [
-  { id: "add-work", href: "/commander", label: ui.homeUx.quickAddWork, icon: "＋" },
-  { id: "commander", href: "/commander", label: ui.nav.commander, icon: "◈" },
-  { id: "automations", href: "/automations", label: ui.homeUx.quickAutomation, icon: "↻" },
-  { id: "search", href: "/commander", label: ui.homeUx.quickSearch, icon: "⌕" },
+  { id: "add-work", href: ROUTE_NEW_REQUEST, label: ui.homeUx.quickAddWork, icon: "＋" },
+  { id: "automations", href: ROUTE_AUTOMATIONS, label: ui.homeUx.quickAutomation, icon: "↻" },
+  // Explicit Orchestra entry — never labeled as 新しい依頼.
+  { id: "orchestra", href: ROUTE_AI_ORCHESTRA, label: ui.nav.commander, icon: "◈" },
+  { id: "search", href: ROUTE_NEW_REQUEST, label: ui.homeUx.quickSearch, icon: "⌕" },
 ] as const;
 
 export function HomeQuickActionsBar() {
