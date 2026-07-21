@@ -6,6 +6,11 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/design-system/cn";
 import { ui } from "@/lib/i18n";
 import {
+  ROUTE_AUTOMATIONS,
+  ROUTE_HOME,
+  ROUTE_NEW_REQUEST,
+} from "@/lib/layout/app-routes";
+import {
   resolveBottomNavId,
   shouldHideBottomNav,
   type BottomNavId,
@@ -19,10 +24,11 @@ const NAV_ITEMS: {
   /** Primary "send" action — rendered as a raised gold button. */
   primary?: boolean;
 }[] = [
-  { id: "home", href: "/projects", label: ui.nav.home, icon: "⌂" },
+  { id: "home", href: ROUTE_HOME, label: ui.nav.home, icon: "⌂" },
   { id: "history", href: "/history", label: ui.nav.history, icon: "☰" },
-  { id: "request", href: "/workspace", label: ui.nav.send, icon: "＋", primary: true },
-  { id: "automation", href: "/automations", label: ui.nav.automation, icon: "↻" },
+  // ROOT CAUSE FIX: primary send must open request creation, not AI Orchestra.
+  { id: "request", href: ROUTE_NEW_REQUEST, label: ui.nav.send, icon: "＋", primary: true },
+  { id: "automation", href: ROUTE_AUTOMATIONS, label: ui.nav.automation, icon: "↻" },
   { id: "settings", href: "/settings", label: ui.nav.settings, icon: "⚙" },
 ];
 

@@ -14,6 +14,10 @@ import {
   runAutomationNow,
   setAutomationEnabled,
 } from "@/lib/automations/client";
+import {
+  ROUTE_AI_ORCHESTRA,
+  ROUTE_NEW_REQUEST,
+} from "@/lib/layout/app-routes";
 import { ErrorState } from "@/components/ui/error-state";
 import { LoadingState } from "@/components/ui/loading-state";
 import { Button } from "@/components/ui/button";
@@ -185,13 +189,13 @@ export function AutomationsDashboard() {
         </div>
         <div className="flex shrink-0 flex-col gap-2 self-start sm:items-end">
           <Link
-            href="/workspace"
+            href={ROUTE_NEW_REQUEST}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-accent px-6 text-base font-medium text-white shadow-sm transition-all hover:bg-[var(--accent-hover)] active:scale-[0.98] focus-ring"
           >
             {ui.entrustedJobs.addNew}
           </Link>
           <Link
-            href="/commander"
+            href={ROUTE_AI_ORCHESTRA}
             className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--card)] px-4 text-sm font-medium text-foreground transition-colors hover:border-accent/40 focus-ring"
           >
             {ui.nav.commander}
@@ -246,7 +250,7 @@ export function AutomationsDashboard() {
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                href="/workspace"
+                href={ROUTE_NEW_REQUEST}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-white hover:bg-[var(--accent-hover)] focus-ring"
               >
                 {ui.entrustedJobs.emptyCta}

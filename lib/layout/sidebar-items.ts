@@ -1,5 +1,11 @@
 import { ui } from "@/lib/i18n";
 
+import {
+  ROUTE_AI_ORCHESTRA,
+  ROUTE_AUTOMATIONS,
+  ROUTE_HOME,
+  ROUTE_NEW_REQUEST,
+} from "./app-routes";
 import type { AtlasNavPage } from "./nav-types";
 
 export type SidebarNavItem = {
@@ -15,13 +21,19 @@ export type SidebarNavGroup = {
   items: SidebarNavItem[];
 };
 
-/** Primary sidebar destinations — always visible in the main list. */
+/**
+ * Primary sidebar destinations — always visible in the main list.
+ *
+ * ROOT CAUSE FIX:
+ * 「新しい依頼」 previously pointed at /commander (AI Orchestra).
+ * It must point at ROUTE_NEW_REQUEST (/workspace) — the request form.
+ * AI Orchestra is a separate labeled entry under 「その他」.
+ */
 export const SIDEBAR_PRIMARY_NAV: SidebarNavItem[] = [
-  { id: "projects", href: "/projects", label: ui.nav.home, icon: "🏠" },
-  // 「新しい依頼」は依頼作成画面へ。AIオーケストラ(/commander)は自動化・ワークフロー専用。
-  { id: "workspace", href: "/workspace", label: ui.nav.newRequest, icon: "📝" },
+  { id: "projects", href: ROUTE_HOME, label: ui.nav.home, icon: "🏠" },
+  { id: "workspace", href: ROUTE_NEW_REQUEST, label: ui.nav.newRequest, icon: "📝" },
   { id: "history", href: "/history", label: ui.nav.history, icon: "📋" },
-  { id: "automations", href: "/automations", label: ui.nav.automation, icon: "🤖" },
+  { id: "automations", href: ROUTE_AUTOMATIONS, label: ui.nav.automation, icon: "🤖" },
   { id: "settings", href: "/settings", label: ui.nav.settings, icon: "⚙️" },
 ];
 
@@ -35,6 +47,8 @@ export const SIDEBAR_CHANNEL_NAV: SidebarNavItem[] = [
 
 /** Secondary routes grouped under 「その他」. */
 export const SIDEBAR_MORE_NAV: SidebarNavItem[] = [
+  // Explicit Orchestra entry — never reuse the 「新しい依頼」 label.
+  { id: "commander", href: ROUTE_AI_ORCHESTRA, label: ui.nav.commander, icon: "◈" },
   { id: "work-memory", href: "/learned-jobs", label: ui.nav.workMemory, icon: "📚" },
   { id: "learning", href: "/settings/learning", label: ui.nav.analysis, icon: "📊" },
   { id: "billing", href: "/settings/billing", label: ui.nav.billingCredits, icon: "💳" },

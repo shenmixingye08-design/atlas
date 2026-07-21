@@ -19,6 +19,7 @@ describe("sidebar nav", () => {
 
   it("detects more section active state", () => {
     expect(isSidebarMoreActive("x-autopost")).toBe(true);
+    expect(isSidebarMoreActive("commander")).toBe(true);
     expect(isSidebarMoreActive("projects")).toBe(false);
   });
 });
